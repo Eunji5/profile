@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>오은지 Oh Eunji</title>
   <meta property="og:title" content="오은지 Oh Eunji" />
-  <meta property="og:description" content="지방정부 리더십, 거버넌스, 공간 정책 연구자" />
+  <meta property="og:description" content="공공부문 혁신, 조직행태, 리더십 및 거버넌스를 연구하는 행정학자" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -20,7 +20,7 @@
 
     /* NAV */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; justify-content: space-between; align-items: center; padding: 1rem 5vw; background: rgba(248,246,241,0.93); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .nav-logo { font-size: 1.05rem; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; }
+    .nav-logo { font-size: 1.05rem; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; white-space: nowrap; flex-shrink: 0; }
     .nav-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
     .nav-links a { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); }
@@ -46,7 +46,7 @@
     .sec-en { font-size: 0.85rem; color: var(--accent2); font-weight: 400; margin-left: 0.5rem; letter-spacing: 0.04em; }
 
     /* SECTIONS */
-    section { padding: 6rem 6vw; border-top: 1px solid var(--line); }
+    section { padding: 6rem 6vw; border-top: 1px solid var(--line); scroll-margin-top: 75px; }
     .sec-header { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
     .sec-num { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent2); font-weight: 500; }
     .sec-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; }
@@ -76,6 +76,10 @@
     .pub-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; line-height: 1.5; }
     .pub-meta { font-size: 0.78rem; color: var(--muted); }
     .pub-meta span { margin-right: 1.2rem; }
+    .pub-authors { font-size: 0.84rem; color: var(--muted); margin: 0 0 0.55rem; }
+    .pub-authors strong { color: var(--text); font-weight: 600; }
+    .doi-link { display: inline-block; margin-top: 0.55rem; color: var(--accent); font-size: 0.78rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .doi-link:hover { color: var(--accent2); }
 
     /* CONF */
     .conf-item { display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); align-items: start; }
@@ -113,7 +117,7 @@
     #contact .sec-title { color: var(--bg); }
     #contact .sec-num { color: var(--accent2); }
     #contact .sec-en { color: rgba(248,246,241,0.5); }
-    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
     .contact-item { border-top: 1px solid rgba(248,246,241,0.2); padding-top: 1.2rem; }
     .contact-lbl { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.3rem; font-weight: 600; }
     .contact-lbl .en { color: rgba(248,246,241,0.35); margin-top: 0; }
@@ -133,6 +137,9 @@
 
     /* RESPONSIVE */
     @media (max-width: 960px) {
+      nav { gap: 1rem; }
+      .nav-links { flex-wrap: nowrap; overflow-x: auto; min-width: 0; padding-bottom: 0.15rem; }
+      .nav-links li { flex-shrink: 0; }
       .hero { grid-template-columns: 1fr; }
       .hero-left { padding: 5rem 5vw 3rem; border-right: none; border-bottom: 1px solid var(--line); }
       .hero-right { padding: 3rem 5vw 5rem; }
@@ -142,7 +149,10 @@
       .award-item { grid-template-columns: 120px 1fr; }
     }
     @media (max-width: 600px) {
+      nav { flex-direction: column; align-items: stretch; gap: 0.35rem; padding: 0.65rem 5vw; }
       .nav-links { gap: 1rem; }
+      .hero { padding-top: 94px; }
+      section { scroll-margin-top: 96px; }
       .proj-grid, .lic-grid, .contact-grid { grid-template-columns: 1fr; }
       .award-item, .conf-item { grid-template-columns: 1fr; gap: 0.5rem; }
       footer { flex-direction: column; gap: 0.4rem; text-align: center; }
@@ -157,7 +167,9 @@
     <li><a href="#edu">학력</a></li>
     <li><a href="#career">경력</a></li>
     <li><a href="#pub">논문</a></li>
+    <li><a href="#grants">연구비 수주</a></li>
     <li><a href="#conf">학회</a></li>
+    <li><a href="#service">학술봉사</a></li>
     <li><a href="#awards">수상</a></li>
     <li><a href="#licenses">자격</a></li>
     <li><a href="#projects">연구용역</a></li>
@@ -168,12 +180,12 @@
 <!-- HERO -->
 <div class="hero" id="home">
   <div class="hero-left">
-    <p class="hero-eyebrow">Ph.D. Public Administration · Researcher</p>
+    <p class="hero-eyebrow">Ph.D. in Public Administration · Research Professor</p>
     <div class="hero-name-kr">오은지</div>
     <div class="hero-name-en">Oh Eunji</div>
     <div class="hero-rule"></div>
-    <p class="hero-summary">지방정부 리더십, 거버넌스, 공공정책을 연구합니다.<br>
-    <span class="en" style="margin-top:0.4rem;">Researching local government leadership, governance, and public policy.</span></p>
+    <p class="hero-summary">공공부문 혁신과 조직행태, 거버넌스를 연구하는 행정학자입니다.<br>지방정부의 리더십, 공무원의 의사결정과 혁신행동, 정책성과와 민주적 책임성에 관한 연구를 수행합니다.
+    <span class="en" style="margin-top:0.4rem;">My research examines public sector innovation, organizational behavior, and governance, with a particular focus on local government leadership, civil servants’ decision-making, policy performance, and democratic accountability.</span></p>
   </div>
   <div class="hero-right">
     <div class="bg-watermark">研</div>
@@ -190,8 +202,12 @@
       <span class="info-value">행정학 박사 — 성균관대 국정전문대학원 (2025)<span class="en">Ph.D. in Public Administration, Sungkyunkwan Univ.</span></span>
     </div>
     <div class="info-row">
-      <span class="info-label">전문<span class="en">Fields</span></span>
-      <span class="info-value">지방행정 · 거버넌스 · 공간정책 · 복지정책<span class="en">Local Administration · Governance · Spatial Policy · Welfare Policy</span></span>
+      <span class="info-label">연구 분야<span class="en">Fields</span></span>
+      <span class="info-value">공공관리·조직행태 · 공공부문 혁신 · 리더십 · 지방행정·거버넌스 · 디지털·AI 거버넌스 · 사회·지역정책<span class="en">Public Management &amp; Organizational Behavior · Public Sector Innovation · Leadership · Local Government &amp; Governance · Digital &amp; AI Governance · Social &amp; Regional Policy</span></span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">연구 방법<span class="en">Methods</span></span>
+      <span class="info-value">설문실험 · 컨조인트 실험 · 계량정책분석 · 패널데이터 분석 · 텍스트 분석 · 정책평가<span class="en">Survey Experiments · Conjoint Experiments · Quantitative Policy Analysis · Panel Data Analysis · Computational Text Analysis · Policy Evaluation</span></span>
     </div>
   </div>
 </div>
@@ -321,44 +337,48 @@
   <h3 style="font-size:1.1rem;font-weight:600;color:var(--muted);margin-bottom:1.5rem;">학술논문 <span style="font-size:0.9rem;font-weight:400;">Journal Articles (Recent 3 Years)</span></h3>
 
   <div class="pub-card ssci">
-    <span class="pub-tag ssci">SSCI · Accepted</span>
-    <div class="pub-title">Leadership Capacity and Policy Entrepreneurship in Local Governments</div>
-    <div class="pub-meta"><span>Public Performance &amp; Management Review</span><span>1st Author</span><span>Accepted · 2026.12.03</span></div>
-  </div>
-  <div class="pub-card kci">
-    <span class="pub-tag kci">KCI</span>
-    <div class="pub-title">방폐장 유치지역지원사업에 대한 주민의 성과인식 경로 분석</div>
-    <div class="en" style="margin-bottom:0.4rem;">Path Analysis of Residents' Performance Perception on Support Projects for Radioactive Waste Disposal Site Host Regions</div>
-    <div class="pub-meta"><span>한국정책학회보, 35(3), 59-92</span><span>단독저자 · Sole Author</span><span>2026.09</span></div>
+    <span class="pub-tag ssci">SSCI · Published Online</span>
+    <div class="pub-title">Leadership Capacity and Civil Servants’ Entrepreneurial Attitudes in Local Governments</div>
+    <div class="pub-authors"><strong>Eunji Oh</strong>, Don S. Lee &amp; Soonae Park</div>
+    <div class="pub-meta"><span>Public Performance &amp; Management Review</span><span>제1저자 · 1st Author</span><span>Advance online publication · 2026.12.17</span></div>
+    <a class="doi-link" href="https://doi.org/10.1080/15309576.2026.2776262" target="_blank" rel="noopener noreferrer">DOI: 10.1080/15309576.2026.2776262</a>
   </div>
   <div class="pub-card ssci">
-    <span class="pub-tag ssci">SSCI</span>
+    <span class="pub-tag ssci">SSCI · Open Access</span>
     <div class="pub-title">Holding Incumbent Chief Executives Accountable in Local Government: Political versus Administrative Determinants</div>
-    <div class="pub-meta"><span>Journal of Public Policy, 46(3), 389–413</span><span>1st Author</span><span>2026.09</span></div>
+    <div class="pub-authors"><strong>Eunji Oh</strong> &amp; Don S. Lee</div>
+    <div class="pub-meta"><span>Journal of Public Policy, 46(3), 389–413</span><span>제1저자 · 1st Author</span><span>2026.09</span></div>
+    <a class="doi-link" href="https://doi.org/10.1017/S0143814X2610107X" target="_blank" rel="noopener noreferrer">DOI: 10.1017/S0143814X2610107X</a>
   </div>
   <div class="pub-card kci">
     <span class="pub-tag kci">KCI</span>
-    <div class="pub-title">디지털정보화수준이 온라인기반 참여에 미치는 영향 — 장애여부에 따른 사회자본의 매개효과 다중집단분석</div>
-    <div class="en" style="margin-bottom:0.4rem;">Digital Informatization and Online Participation: Multi-group Mediation Analysis of Social Capital by Disability Status</div>
-    <div class="pub-meta"><span>한국행정학보, 58(1), 97-130</span><span>1저자 · 1st Author</span><span>2024.03</span></div>
+    <div class="pub-title">방폐장 유치지역지원사업에 대한 주민의 성과 인식 경로 분석: 유치지역과 비유치지역 간 차이를 중심으로</div>
+    <div class="en" style="margin-bottom:0.4rem;">Path Analysis of Residents' Perceptions of the Performance of Support Projects for Radioactive Waste Disposal Site Host Regions: Focusing on Differences Between Host and Non-host Regions</div>
+    <div class="pub-meta"><span>한국정책학회보, 35(3), 59–92</span><span>단독저자 · Sole Author</span><span>2026.09</span></div>
   </div>
   <div class="pub-card kci">
     <span class="pub-tag kci">KCI</span>
-    <div class="pub-title">접근성 유형에 따른 의료불균형 영향 연구: 경기도 미충족의료 경험 분석</div>
-    <div class="en" style="margin-bottom:0.4rem;">Healthcare Inequality by Accessibility Type: Analysis of Unmet Medical Needs in Gyeonggi-do</div>
-    <div class="pub-meta"><span>정책분석평가학회보, 34(3), 29-57</span><span>1저자 · 1st Author</span><span>2024.09</span></div>
+    <div class="pub-title">디지털정보화수준이 온라인기반 참여에 미치는 영향 - 장애여부에 따른 사회자본의 매개효과에 대한 다중집단분석을 중심으로</div>
+    <div class="en" style="margin-bottom:0.4rem;">The Effect of Digital Informatization on Online Participation: A Multi-group Analysis of the Mediating Effect of Social Capital by Disability Status</div>
+    <div class="pub-meta"><span>한국행정학보, 58(1), 97–130</span><span>1저자 · 1st Author</span><span>2024.03</span></div>
   </div>
   <div class="pub-card kci">
     <span class="pub-tag kci">KCI</span>
-    <div class="pub-title">프로그램 논리모형을 활용한 단기 해외연수 프로그램의 효과성 분석 — fs/QCA</div>
-    <div class="en" style="margin-bottom:0.4rem;">Effectiveness Analysis of Short-term Overseas Training Programs Using Program Logic Model: fs/QCA Approach</div>
-    <div class="pub-meta"><span>한국정책학회보, 33(3), 87-125</span><span>2저자 · 2nd Author</span><span>2024.09</span></div>
+    <div class="pub-title">접근성 유형에 따른 의료불균형 영향 연구: 경기도 미충족의료 경험에 대한 물리적, 심리적, 경제적 접근성을 중심으로</div>
+    <div class="en" style="margin-bottom:0.4rem;">Healthcare Inequality by Accessibility Type: Focusing on Physical, Psychological, and Economic Accessibility in Experiences of Unmet Medical Needs in Gyeonggi-do</div>
+    <div class="pub-meta"><span>정책분석평가학회보, 34(3), 29–57</span><span>1저자 · 1st Author</span><span>2024.09</span></div>
+  </div>
+  <div class="pub-card kci">
+    <span class="pub-tag kci">KCI</span>
+    <div class="pub-title">프로그램 논리모형을 활용한 단기 해외연수 프로그램의 효과성 분석 - 참가자의 성장서사에 대한 퍼지셋 질적비교분석(fs/QCA)을 중심으로</div>
+    <div class="en" style="margin-bottom:0.4rem;">An Analysis of the Effectiveness of Short-term Overseas Training Programs Using a Program Logic Model: A Fuzzy-set Qualitative Comparative Analysis (fs/QCA) of Participants' Growth Narratives</div>
+    <div class="pub-meta"><span>한국정책학회보, 33(3), 87–125</span><span>2저자 · 2nd Author</span><span>2024.09</span></div>
   </div>
   <div class="pub-card kci">
     <span class="pub-tag kci">KCI</span>
     <div class="pub-title">청소년을 위한 보고듣고말하기 2.0 효과성 평가 연구</div>
     <div class="en" style="margin-bottom:0.4rem;">Effectiveness Evaluation of "See It, Hear It, Say It 2.0" Program for Adolescents</div>
-    <div class="pub-meta"><span>정신건강과 사회복지, 2(3), 195-215</span><span>교신저자 · Corresponding Author</span><span>2024.09</span></div>
+    <div class="pub-meta"><span>정신건강과 사회복지, 52(3), 195–215</span><span>교신저자 · Corresponding Author</span><span>2024.09</span></div>
   </div>
 
 
@@ -394,11 +414,39 @@
 
 </section>
 
+<!-- 연구비 수주 -->
+<section id="grants">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">연구비 수주 <span class="sec-en">Research Grants</span></h2>
+  </div>
+  <div class="pub-card kci">
+    <span class="pub-tag kci">연구책임자 · Principal Investigator</span>
+    <div class="pub-title">한국연구재단 인문사회학술연구교수(A유형)</div>
+    <div class="en" style="margin-bottom:0.5rem;">NRF Humanities &amp; Social Sciences Research Professor Program (Type A)</div>
+    <div class="pub-meta"><span>한국연구재단 · National Research Foundation of Korea</span><span>고려대학교 · Korea University</span><span>2026년 선정 · Awarded in 2026</span></div>
+  </div>
+</section>
+
 <!-- 학회 발표 -->
 <section id="conf">
   <div class="sec-header">
-    <span class="sec-num">04</span>
+    <span class="sec-num">05</span>
     <h2 class="sec-title">학회 발표 <span class="sec-en">Conference Presentations</span></h2>
+  </div>
+  <div class="conf-item">
+    <span class="conf-badge intl">해외<span class="en" style="display:block;">Intl.</span></span>
+    <div>
+      <div class="conf-title">How Well Do Civil Servants Understand Citizens' Preferences and Expectations?</div>
+      <div class="conf-meta">2026 WAPOR Asia Pacific Annual Conference · 2026.07.28 · WAPOR</div>
+    </div>
+  </div>
+  <div class="conf-item">
+    <span class="conf-badge intl">해외<span class="en" style="display:block;">Intl.</span></span>
+    <div>
+      <div class="conf-title">Policy Innovation in Local Government: Evidence from a Conjoint Experiment</div>
+      <div class="conf-meta">WPSA 2026 Conference · 2026.04.04 · WPSA</div>
+    </div>
   </div>
   <div class="conf-item">
     <span class="conf-badge intl">해외<span class="en" style="display:block;">Intl.</span></span>
@@ -439,10 +487,32 @@
   </div>
 </section>
 
+<!-- 학술봉사 -->
+<section id="service">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <h2 class="sec-title">학술봉사 및 학회활동 <span class="sec-en">Academic Service</span></h2>
+  </div>
+  <div class="award-item">
+    <div class="award-date">2026.01 — 2026.12</div>
+    <div>
+      <div class="award-content">청년청소년정책분석 평가특별위원회 이사<span class="en">Board Member, Special Committee on Youth Policy Analysis and Evaluation</span></div>
+      <div class="award-org">한국정책분석평가학회</div>
+    </div>
+  </div>
+  <div class="award-item">
+    <div class="award-date">2024.01 — 2024.12</div>
+    <div>
+      <div class="award-content">교육위원회 위원<span class="en">Member, Education Committee</span></div>
+      <div class="award-org">한국정신건강사회복지학회</div>
+    </div>
+  </div>
+</section>
+
 <!-- 수상 -->
 <section id="awards">
   <div class="sec-header">
-    <span class="sec-num">05</span>
+    <span class="sec-num">07</span>
     <h2 class="sec-title">수상 <span class="sec-en">Awards</span></h2>
   </div>
   <div class="award-item">
@@ -474,7 +544,7 @@
 <!-- 자격 -->
 <section id="licenses">
   <div class="sec-header">
-    <span class="sec-num">06</span>
+    <span class="sec-num">08</span>
     <h2 class="sec-title">자격·면허 <span class="sec-en">Certifications</span></h2>
   </div>
   <div class="lic-grid">
@@ -485,10 +555,6 @@
     <div class="lic-card">
       <div class="lic-name">사회복지사 2급<span class="en">Social Worker Lv.2</span></div>
       <div class="lic-meta">2013.07.05 · 보건복지부</div>
-    </div>
-    <div class="lic-card">
-      <div class="lic-name">보육교사 2급<span class="en">Childcare Teacher Lv.2</span></div>
-      <div class="lic-meta">2013.05.07 · 보건복지부</div>
     </div>
     <div class="lic-card">
       <div class="lic-name">가정복지사 1급<span class="en">Family Welfare Specialist Lv.1</span></div>
@@ -504,7 +570,7 @@
 <!-- 연구용역 -->
 <section id="projects">
   <div class="sec-header">
-    <span class="sec-num">07</span>
+    <span class="sec-num">09</span>
     <h2 class="sec-title">연구용역 실적 <span class="sec-en">Research Projects</span> <span style="font-size:1.1rem;color:var(--muted);font-weight:300;">총 27건 / 27 Projects</span></h2>
   </div>
   <div class="proj-grid">
@@ -540,14 +606,10 @@
 <!-- 연락처 -->
 <section id="contact">
   <div class="sec-header">
-    <span class="sec-num">08</span>
+    <span class="sec-num">10</span>
     <h2 class="sec-title">연락처 <span class="sec-en">Contact</span></h2>
   </div>
   <div class="contact-grid">
-    <div class="contact-item">
-      <div class="contact-lbl">휴대폰<span class="en">Phone</span></div>
-      <span class="contact-val">010-6419-8406</span>
-    </div>
     <div class="contact-item">
       <div class="contact-lbl">개인 이메일<span class="en">Personal Email</span></div>
       <span class="contact-val">eunjio517&#64;naver&#46;com</span>
